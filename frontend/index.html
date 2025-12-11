@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BabbaFly</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BabbaFly</div>
+    <div class="search-row">
+      <input id="search-q" class="input-sm" placeholder="Search items, e.g. bike, phone..." />
+      <select id="category-select" class="input-sm"></select>
+      <input id="filter-location" class="input-sm" placeholder="Location" />
+      <input id="filter-price" class="input-sm" placeholder="Price min-max (e.g. 100-500)" />
+      <select id="sort" class="input-sm">
+        <option value="">Sort</option>
+        <option value="latest">Latest</option>
+        <option value="price_low">Price: Low → High</option>
+        <option value="price_high">Price: High → Low</option>
+        <option value="popular">Popular</option>
+      </select>
+      <button id="btn-apply" class="btn">Apply</button>
+    </div>
+
+    <div class="auth-row" id="auth-area">
+      <button id="btn-create-new" class="btn btn-ghost" style="display:none">+ Create</button>
+      <button id="show-login" class="btn">Login</button>
+      <button id="show-register" class="btn">Register</button>
+      <div id="user-info" class="user-chip" style="display:none"></div>
+      <button id="logout" class="btn btn-ghost" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="listings" class="listings-grid"></section>
+
+    <nav class="pagination" id="pagination"></nav>
+  </main>
+
+  <!-- Listing Detail Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Listing Modal -->
+  <div id="modal-form" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-form-close">✕</button>
+      <h3 id="form-title">Create Listing</h3>
+      <div class="form-row">
+        <input id="lst-title" placeholder="Title" />
+        <input id="lst-price" placeholder="Price" type="number" />
+        <input id="lst-location" placeholder="Location" />
+        <select id="lst-category"></select>
+        <input id="lst-images" placeholder="Image URLs (comma separated)" />
+        <textarea id="lst-description" placeholder="Description"></textarea>
+        <div class="form-actions">
+          <button id="btn-save-listing" class="btn">Save</button>
+          <button id="btn-cancel-listing" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div id="modal-auth" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="auth-close">✕</button>
+      <div id="auth-forms">
+        <div id="login-form">
+          <h3>Login</h3>
+          <input id="login-email" placeholder="Email" />
+          <input id="login-password" placeholder="Password" type="password" />
+          <div class="form-actions">
+            <button id="btn-login" class="btn">Login</button>
+            <button id="switch-to-register" class="btn btn-ghost">Register instead</button>
+          </div>
+        </div>
+
+        <div id="register-form" style="display:none">
+          <h3>Register</h3>
+          <input id="reg-name" placeholder="Full name" />
+          <input id="reg-email" placeholder="Email" />
+          <input id="reg-phone" placeholder="Phone" />
+          <input id="reg-password" placeholder="Password" type="password" />
+          <div class="form-actions">
+            <button id="btn-register" class="btn">Register</button>
+            <button id="switch-to-login" class="btn btn-ghost">Login instead</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
